@@ -1,0 +1,225 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A matching criterion for well-hued graphs solving Problem 1 of Boyer, Kuenzel, Lyle and Pellico},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Well-hued graphs and matchings; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A matching criterion for well-hued graphs solving\\
+Problem 1 of Boyer, Kuenzel, Lyle and Pellico}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small and ChronoAI Pte Ltd, Singapore}
+\date{21 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer Problem~1 of Boyer, Kuenzel, Lyle and Pellico
+\cite[arXiv:2506.04993v1, \S3, p.~16]{BKLP} by extending their
+clique and matching criterion for well-hued graphs from $n\ge 3k$
+to $2k+1<n<3k$. For graphs of order $n\ge 2k+2$ with independence
+number two and chromatic number $n-k$, it suffices to check that
+every maximal induced $k$-colorable subgraph has order $2k$.
+An exchange of matching edges in the complement identifies the
+unique clique of order $n-k$.
+\end{abstract}
+
+\section{The question and the criterion}
+
+Boyer, Kuenzel, Lyle and Pellico pose the following problem at the end
+of \S3 and again in \S5 of \cite[pp.~16, 23]{BKLP}.
+\begin{quote}
+\raggedright\textbf{Problem 1.} Characterize all connected well-hued graphs with
+sequence \mbox{$(2,4,\ldots,2k,2k+1,\ldots,n(G))$} where $2k+1<n(G)<3k$.
+\end{quote}
+We show that the characterization in their Theorem~6
+\cite[p.~14]{BKLP} continues to hold throughout this interval.
+Their proof of necessity uses $k$ singleton classes in an optimal coloring.
+Here the number of singleton classes can be as small as two.
+
+All graphs are finite and simple, and $n(G)$ denotes the number of
+vertices of $G$. Call a vertex set $j$-colorable if its induced subgraph
+admits a proper coloring with at most $j$ colors. Maximality is by
+inclusion and allows recoloring. Following Goddard, Kuenzel and
+Melville \cite[\S1]{GKM}, a graph is \emph{well-hued} if for each
+positive integer $j$ all maximal $j$-colorable sets have the same
+size $a_j$. We stop the sequence at the chromatic number, the least
+number of colors needed for the whole graph.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a finite simple graph on $n$ vertices and let $k\ge 1$
+be an integer with $n\ge 2k+2$. The following are equivalent.
+\begin{enumerate}
+\item The chromatic number $\chi(G)$ is $n-k$. For every integer
+$1\le j\le n-k$, each inclusion-maximal set inducing a subgraph
+colorable with at most $j$ colors has size $\min\{2j,j+k\}$.
+\item The complement $H$ of $G$ is triangle-free and the vertex set
+has a partition into sets $A$ and $B$ with $|A|=k$ and $B$ a clique
+in $G$. For every $k$-element subset $Y$ of $B$, there is a perfect
+matching between $A$ and $Y$ in $H$.
+\item The largest independent set in $G$ has size two, $\chi(G)=n-k$,
+and every inclusion-maximal set inducing a subgraph colorable with
+at most $k$ colors has size $2k$.
+\end{enumerate}
+\end{theorem}
+
+Thus for Problem~1 one takes the connected graphs satisfying the
+second condition. In the terminology of \cite[Theorem~6]{BKLP},
+triangle-freeness says that the nonneighbors of each vertex, excluding
+the vertex itself, form a clique in $G$.
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Write $V$ for the vertex set and $H$ for the complement of $G$.
+As in the coloring argument of \cite[\S3, p.~11]{BKLP}, when $H$
+is triangle-free, every color class in $G$ has size at most two.
+For any $S\subseteq V$ this gives
+\begin{equation}\label{eq:bridge}
+ \chi(G[S])=|S|-\nu(H[S]),
+\end{equation}
+where $\chi$ denotes chromatic number and $\nu$ the maximum number
+of edges in a matching. Indeed, the two-vertex classes form a matching
+in $H[S]$, and any matching there gives a coloring by taking its
+edges as pairs and all other vertices as singletons.
+
+\subsection*{Recovering the clique}
+
+Condition~1 implies condition~3 by taking $j=1$ and $j=k$.
+Every independent set extends to a maximal one, so the first level
+indeed fixes the independence number. Assume condition~3. Then $H$
+is triangle-free, and \eqref{eq:bridge} gives $\nu(H)=k$. Let $B$ be
+the set of vertices that some maximum matching of $H$ \emph{exposes},
+that is, leaves uncovered.
+
+Take any maximum matching $M$, an edge $xy$ of $M$ and any vertex
+$z$ exposed by $M$. Write $V(M)$ for the vertices covered by $M$.
+The set
+\[
+ S=(V(M)\setminus\{x,y\})\cup\{z\}
+\]
+has $2k-1$ vertices and is $k$-colorable in $G$ by using the $k-1$
+remaining pairs and the singleton $z$. Extend it to a maximal
+$k$-colorable set. By condition~3 this adds exactly one vertex.
+All $k$ color classes are now pairs and hence give a maximum matching
+of $H$. The added vertex must be $x$ or $y$, since leaving both
+exposed would let us add the edge $xy$ to that matching.
+
+Thus at least one endpoint of every edge of $M$ belongs to $B$.
+Moreover, the new matching still exposes every vertex that $M$
+exposed other than $z$. This freedom to choose $z$ will matter next.
+
+We claim that $B$ is independent in $H$. Suppose $u,v\in B$ are
+adjacent in $H$. Choose a maximum matching exposing $u$. It must
+match $v$, say to $w$, since otherwise we could add $uv$. Since $n-2k\ge2$, choose a
+second exposed vertex $z\ne u$. Apply the preceding construction
+to the edge $vw$ and this $z$. The new maximum matching $N$ still
+exposes $u$ and must therefore cover $v$, its neighbor. Consequently
+$N$ exposes both $u$ and $w$.
+
+Now choose a maximum matching $P$ exposing $v$. In the symmetric
+difference of $N$ and $P$, the component starting at $v$ is a path
+whose edges alternate, beginning with an edge of $N$. It ends with
+an edge of $P$, since otherwise replacing the $P$-edges on this path
+by its $N$-edges would enlarge $P$. Replacing the $N$-edges by the
+$P$-edges instead preserves the size of $N$ and exposes $v$. Only
+the other endpoint can become newly covered. At least one of $u,w$
+therefore remains exposed, contradicting its adjacency to $v$.
+
+Every maximum matching thus has exactly one endpoint of each edge
+in $B$, and all its exposed vertices lie in $B$. Hence $A=V\setminus B$
+has size $k$, and every maximum matching runs between $A$ and $B$.
+Any $k$-set $Y\subseteq B$ is $k$-colorable. Extend it to a maximal
+$k$-colorable set of size $2k$. Its $k$ pairs give a maximum matching
+whose $k$ endpoints in $B$ must be precisely $Y$. This proves condition~2.
+
+\subsection*{Extending a coloring}
+
+To deduce condition~1, assume condition~2. The clique $B$ requires
+$n-k$ colors. Matching $A$ to any $k$ vertices of $B$ pairs each
+vertex of $A$ with a vertex of $B$ that can share its color, so
+$\chi(G)=n-k$.
+
+Fix $1\le j\le n-k$ and a maximal $j$-colorable set $S$. Since $B$
+is a clique, $|S\cap B|\le j$. If $j\ge k$, enlarge $S\cap B$ to
+a $j$-set $Y\subseteq B$. Match $A$ to any $k$ vertices of $Y$.
+Then $A\cup Y$ is $j$-colorable and contains $S$, so maximality
+gives $S=A\cup Y$ and $|S|=j+k$.
+
+If $j<k$, enlarge $S\cap B$ to a $k$-set $Y\subseteq B$ and take
+a perfect matching $P$ between $A$ and $Y$. We have $S\subseteq A\cup Y$
+and $|S|\le 2j$. Suppose $|S|<2j$. A maximum matching $M$ of $H[S]$
+must leave some vertex of $S$ exposed. Otherwise the pairs of $M$
+use fewer than $j$ colors and we can add a vertex outside $S$ in
+a fresh color.
+
+Starting at such an exposed vertex, follow the path in the symmetric
+difference of $P$ and $M$. Because $P$ covers $A\cup Y$, the first
+and last edges belong to $P$. The other endpoint lies outside $S$,
+since otherwise interchanging the two matchings along the path would
+enlarge $M$ within $S$. Every internal vertex lies in $S$ because
+it meets an edge of $M$. The interchange thus gains one edge upon
+adding just the other endpoint to $S$. Equation~\eqref{eq:bridge}
+shows that the larger set is still $j$-colorable, a contradiction.
+This proves $|S|=2j$ and completes the proof.\hfill$\square$
+
+\begin{corollary}\label{cor:unique}
+Let $G$ be a finite simple graph of order $n\ge 2k+2$ with $k\ge1$,
+independence number two and chromatic number $n-k$. Suppose every
+maximal induced $k$-colorable subgraph has order $2k$. Then $G$ has
+a unique largest clique. It consists of the vertices left uncovered
+by at least one maximum matching of the complement. The complement
+has maximal independent sets of different sizes.
+\end{corollary}
+
+\begin{proof}
+The proof gives a clique $B$ of size $n-k$, the chromatic number.
+Any clique of this size meets each of the $k$ pairs of any maximum
+matching of the complement in at most one vertex. It must therefore
+contain all $n-2k$ uncovered vertices. Varying the matching shows
+that it contains $B$, proving uniqueness. In the complement, extend
+any vertex outside $B$ to a maximal independent set. By uniqueness
+it is smaller than $B$.
+\end{proof}
+
+This excludes the graphs of Problem~1 from the simultaneous
+well-huedness question in \cite[p.~23]{BKLP} already at one color.
+
+\paragraph{Verification.}
+The Lean declaration
+\href{https://github.com/the-omega-institute/trureturing/blob/2f4e7669414a92e73d929d617cc4264a4c0d3994/D5/S3/Combinatorics/Graph/Coloring/BoyerProblemOne.lean#L833}{\texttt{BoyerProblemOne.result}}
+proves the equivalence of conditions~1 and~2 of Theorem~\ref{thm:main}
+for $n\ge 2k+2$, including $k=0$. The equivalence with condition~3
+and Corollary~\ref{cor:unique} have written proofs above.
+The accompanying \texttt{check.py} compares all three conditions
+and checks uniqueness in the positive cases for every triangle-free
+complement up to isomorphism on at most eight
+vertices and all positive $k$ with $2k+2\le n$.
+
+\begin{thebibliography}{9}
+\bibitem{BKLP}
+Geoffrey Boyer, Kirsti Kuenzel, Jeremy Lyle and Ryan Pellico,
+\emph{Well-hued graphs with first difference two},
+\href{https://arxiv.org/pdf/2506.04993v1}{arXiv:2506.04993v1} (2025).
+\bibitem{GKM}
+Wayne Goddard, Kirsti Kuenzel and Eileen Melville,
+\emph{Well-hued graphs}, Discrete Applied Mathematics \textbf{320}
+(2022), 370--380. \href{https://doi.org/10.1016/j.dam.2022.06.010}{doi:10.1016/j.dam.2022.06.010}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
