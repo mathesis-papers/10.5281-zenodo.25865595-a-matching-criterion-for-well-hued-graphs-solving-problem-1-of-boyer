@@ -5,13 +5,15 @@
 We answer Problem 1 of Boyer, Kuenzel, Lyle and Pellico (arXiv:2506.04993v1, Section 3, p. 16) by extending their clique and matching criterion for well-hued graphs from n ≥ 3k to 2k+1 < n < 3k. For graphs of order n ≥ 2k+2 with independence number two and chromatic number n−k, it suffices to check that every maximal induced k-colorable subgraph has order 2k. An exchange of matching edges in the complement identifies the unique clique of order n−k.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25865596](https://doi.org/10.5281/zenodo.25865596)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25865595](https://doi.org/10.5281/zenodo.25865595)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [well-hued-graphs-boyer-problem-one](https://mathesis-omega-research.apps.chrono-ai.fun/papers/well-hued-graphs-boyer-problem-one?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2027). A matching criterion for well-hued graphs solving Problem 1 of Boyer, Kuenzel, Lyle and Pellico. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/well-hued-graphs-boyer-problem-one?version=2
+Haobo Ma, Wenlin Zhang (2027). A matching criterion for well-hued graphs solving Problem 1 of Boyer, Kuenzel, Lyle and Pellico. Mathesis, version 2. https://doi.org/10.5281/zenodo.25865596
 
 ## Statement progress
 
