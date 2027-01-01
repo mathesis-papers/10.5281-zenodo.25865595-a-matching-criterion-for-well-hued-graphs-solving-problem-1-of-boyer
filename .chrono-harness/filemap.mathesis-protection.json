@@ -1,0 +1,40 @@
+{
+  "files": [
+    {
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:harness-projections"
+        }
+      ],
+      "owner": "maintenance",
+      "path": ".chrono-harness/filemap.mathesis-protection.json",
+      "surface": "judge-policy",
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:.github/workflows/layer-mathesis-check.yml"
+        },
+        {
+          "kind": "test-execution",
+          "to": "test:tbook"
+        }
+      ],
+      "owner": "publication",
+      "path": ".mathesis/paper-harness-protection.json",
+      "surface": "product",
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    }
+  ]
+}
